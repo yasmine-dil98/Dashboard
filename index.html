@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+  <link rel="stylesheet" href="style.css" />
+  <title>Personal Dashboard</title>
+</head>
+<body>
+  <div class="menu">
+    <ul>
+      <li class="profile">
+        <div class="img-box">
+          <img
+            src="https://images.unsplash.com/photo-1616002411355-49593fd89721?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0"
+            alt="profile-photo"
+          />
+        </div>
+        <h2>Jess Fernandes</h2>
+      </li>
+      <li>
+        <a href="#" class="active">
+          <i class="fas fa-home"></i>
+          <p>Dashboard</p>
+        </a>
+      </li>
+      <li>
+        <a href="#">
+          <i class="fas fa-user-group"></i>
+          <p>Clients</p>
+        </a>
+      </li>
+      <li>
+        <a href="#">
+          <i class="fas fa-table"></i>
+          <p>Products</p>
+        </a>
+      </li>
+      <li>
+        <a href="#">
+          <i class="fas fa-chart-pie"></i>
+          <p>Charts</p>
+        </a>
+      </li>
+      <li>
+        <a href="#">
+          <i class="fas fa-pen"></i>
+          <p>Post</p>
+        </a>
+      </li>
+      <li>
+        <a href="#">
+          <i class="fas fa-star"></i>
+          <p>Favorite</p>
+        </a>
+      </li>
+      <li>
+        <a href="#">
+          <i class="fas fa-cog"></i>
+          <p>Settings</p>
+        </a>
+      </li>
+      <li>
+        <a href="#" class="log-out">
+          <i class="fas fa-sign-out"></i>
+          <p>Log out</p>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="content">
+    <div class="title-info">
+      <p>Dashboard</p>
+      <i class="fas fa-chart-bar"></i>
+    </div>
+
+    <div class="data-info">
+      <div class="box">
+        <i class="fas fa-user"></i>
+        <div class="data">
+          <p>Users</p>
+          <span>100</span>
+        </div>
+      </div>
+      <div class="box">
+        <i class="fas fa-pen"></i>
+        <div class="data">
+          <p>Posts</p>
+          <span>855</span>
+        </div>
+      </div>
+      <div class="box">
+        <i class="fas fa-table"></i>
+        <div class="data">
+          <p>Products</p>
+          <span>34</span>
+        </div>
+      </div>
+      <div class="box">
+        <i class="fas fa-dollar-sign"></i>
+        <div class="data">
+          <p>Revenue</p>
+          <span>100k</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="title-info">
+      <p>Products</p>
+      <i class="fas fa-table"></i>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Price</th>
+          <th>Count</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>TV</td>
+          <td><span class="price">250$</span></td>
+          <td><span class="count">3</span></td>
+        </tr>
+        <tr>
+          <td>PC</td>
+          <td><span class="price">550$</span></td>
+          <td><span class="count">6</span></td>
+        </tr>
+        <tr>
+          <td>Phone</td>
+          <td><span class="price">680$</span></td>
+          <td><span class="count">15</span></td>
+        </tr>
+        <tr>
+          <td>Freezer</td>
+          <td><span class="price">520$</span></td>
+          <td><span class="count">2</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

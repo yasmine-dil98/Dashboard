@@ -1,0 +1,164 @@
+:root {
+  --bg-dark: #001;
+  --bg-card: #123;
+  --primary: #0481ff;
+  --text-light: #fff;
+  --accent-green: green;
+  --accent-gold: gold;
+  --danger: red;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: sans-serif;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  display: flex;
+}
+
+.img-box {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--text-light);
+  flex-shrink: 0;
+}
+
+.img-box img {
+  width: 100%;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.profile h2 {
+  font-size: 20px;
+}
+
+.menu {
+  background: var(--bg-card);
+  width: 60px;
+  height: 100vh;
+  padding: 20px;
+  overflow: hidden;
+  transition: 0.5s;
+}
+
+.menu:hover {
+  width: 260px;
+}
+
+ul {
+  list-style: none;
+  position: relative;
+  height: 95%;
+}
+
+ul li a {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 18px;
+  text-decoration: none;
+  color: var(--text-light);
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+ul li a:hover,
+.active,
+.data-info .box:hover,
+td:hover {
+  background: #ffffff55;
+}
+
+.log-out {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: var(--danger);
+}
+
+.content {
+  width: 100%;
+  margin: 10px;
+}
+
+.title-info {
+  background: var(--primary);
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 8px;
+  margin: 10px 0;
+}
+
+.data-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.data-info .box {
+  background-color: var(--bg-card);
+  min-height: 150px;
+  flex: 1 1 150px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.data-info .box i {
+  font-size: 40px;
+}
+
+.data-info .data span {
+  font-size: 30px;
+}
+
+table {
+  width: 100%;
+  text-align: center;
+  border-spacing: 8px;
+}
+
+td,
+th {
+  background: var(--bg-card);
+  height: 40px;
+  border-radius: 8px;
+}
+
+th {
+  background: var(--primary);
+}
+
+.price,
+.count {
+  padding: 7px;
+  border-radius: 8px;
+}
+
+.price {
+  background-color: var(--accent-green);
+}
+
+.count {
+  background-color: var(--accent-gold);
+  color: var(--bg-dark);
+}
