@@ -1,151 +1,409 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-  />
-  <link rel="stylesheet" href="style.css" />
-  <title>Personal Dashboard</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <title>Personal Dashboard | Inventory</title>
 </head>
 <body>
-  <div class="menu">
-    <ul>
-      <li class="profile">
-        <div class="img-box">
-          <img
-            src="https://images.unsplash.com/photo-1616002411355-49593fd89721?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0"
-            alt="profile-photo"
-          />
-        </div>
-        <h2>Jess Fernandes</h2>
-      </li>
-      <li>
-        <a href="#" class="active">
-          <i class="fas fa-home"></i>
-          <p>Dashboard</p>
-        </a>
-      </li>
-      <li>
-        <a href="#">
-          <i class="fas fa-user-group"></i>
-          <p>Clients</p>
-        </a>
-      </li>
-      <li>
-        <a href="#">
-          <i class="fas fa-table"></i>
-          <p>Products</p>
-        </a>
-      </li>
-      <li>
-        <a href="#">
-          <i class="fas fa-chart-pie"></i>
-          <p>Charts</p>
-        </a>
-      </li>
-      <li>
-        <a href="#">
-          <i class="fas fa-pen"></i>
-          <p>Post</p>
-        </a>
-      </li>
-      <li>
-        <a href="#">
-          <i class="fas fa-star"></i>
-          <p>Favorite</p>
-        </a>
-      </li>
-      <li>
-        <a href="#">
-          <i class="fas fa-cog"></i>
-          <p>Settings</p>
-        </a>
-      </li>
-      <li>
-        <a href="#" class="log-out">
-          <i class="fas fa-sign-out"></i>
-          <p>Log out</p>
-        </a>
-      </li>
-    </ul>
-  </div>
 
-  <div class="content">
-    <div class="title-info">
-      <p>Dashboard</p>
-      <i class="fas fa-chart-bar"></i>
+    <div class="menu" id="menu">
+        <ul>
+            <li class="profile">
+                <div class="img-box">
+                    <img src="https://images.unsplash.com/photo-1616002411355-49593fd89721?w=500&auto=format&fit=crop&q=60"
+                        alt="Profile photo">
+                </div>
+                <h2>Jess Fernandes</h2>
+            </li>
+
+            <li>
+                <a href="#dashboard" class="active">
+                    <i class="fas fa-home"></i>
+                    <p>Dashboard</p>
+                </a>
+            </li>
+
+            <li>
+                <a href="#statistics">
+                    <i class="fas fa-chart-pie"></i>
+                    <p>Analytics</p>
+                </a>
+            </li>
+
+            <li>
+                <a href="#products">
+                    <i class="fas fa-box"></i>
+                    <p>Products</p>
+                </a>
+            </li>
+
+            <li>
+                <a href="#inventory">
+                    <i class="fas fa-warehouse"></i>
+                    <p>Inventory</p>
+                </a>
+            </li>
+
+            <li>
+                <a href="#products">
+                    <i class="fas fa-tags"></i>
+                    <p>Categories</p>
+                </a>
+            </li>
+
+            <li>
+                <a href="#alerts">
+                    <i class="fas fa-bell"></i>
+                    <p>Notifications</p>
+                    <span class="notification-dot" id="notification-dot"></span>
+                </a>
+            </li>
+
+            <li>
+                <a href="#settings">
+                    <i class="fas fa-cog"></i>
+                    <p>Settings</p>
+                </a>
+            </li>
+
+            <li class="logout-item">
+                <a href="#" class="log-out" id="logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <p>Reset demo</p>
+                </a>
+            </li>
+        </ul>
     </div>
 
-    <div class="data-info">
-      <div class="box">
-        <i class="fas fa-user"></i>
-        <div class="data">
-          <p>Users</p>
-          <span>100</span>
-        </div>
-      </div>
-      <div class="box">
-        <i class="fas fa-pen"></i>
-        <div class="data">
-          <p>Posts</p>
-          <span>855</span>
-        </div>
-      </div>
-      <div class="box">
-        <i class="fas fa-table"></i>
-        <div class="data">
-          <p>Products</p>
-          <span>34</span>
-        </div>
-      </div>
-      <div class="box">
-        <i class="fas fa-dollar-sign"></i>
-        <div class="data">
-          <p>Revenue</p>
-          <span>100k</span>
-        </div>
-      </div>
-    </div>
+    <main class="content" id="dashboard">
 
-    <div class="title-info">
-      <p>Products</p>
-      <i class="fas fa-table"></i>
-    </div>
+        <header class="top-bar">
+            <div class="header-left">
+                <button class="menu-toggle" id="menu-toggle"
+                    aria-label="Toggle navigation">
+                    <i class="fas fa-bars"></i>
+                </button>
 
-    <table>
-      <thead>
-        <tr>
-          <th>Product</th>
-          <th>Price</th>
-          <th>Count</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>TV</td>
-          <td><span class="price">250$</span></td>
-          <td><span class="count">3</span></td>
-        </tr>
-        <tr>
-          <td>PC</td>
-          <td><span class="price">550$</span></td>
-          <td><span class="count">6</span></td>
-        </tr>
-        <tr>
-          <td>Phone</td>
-          <td><span class="price">680$</span></td>
-          <td><span class="count">15</span></td>
-        </tr>
-        <tr>
-          <td>Freezer</td>
-          <td><span class="price">520$</span></td>
-          <td><span class="count">2</span></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+                <div class="welcome">
+                    <h1>Dashboard</h1>
+                    <p>Welcome back, Jess. Here's your business overview.</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <div class="date-display" id="current-date"></div>
+
+                <button class="theme-toggle" id="theme-toggle"
+                    aria-label="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Overview -->
+
+        <section id="statistics">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Overview</h2>
+                    <p>Track your inventory performance.</p>
+                </div>
+            </div>
+
+            <div class="data-info">
+
+                <div class="box">
+                    <div class="stat-icon purple">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <div class="data">
+                        <p>Total products</p>
+                        <span id="products-total">0</span>
+                        <small>Different products</small>
+                    </div>
+                </div>
+
+                <div class="box">
+                    <div class="stat-icon green">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="data">
+                        <p>Inventory value</p>
+                        <span id="revenue-total">$0</span>
+                        <small>Total stock value</small>
+                    </div>
+                </div>
+
+                <div class="box">
+                    <div class="stat-icon yellow">
+                        <i class="fas fa-cubes"></i>
+                    </div>
+                    <div class="data">
+                        <p>Total stock</p>
+                        <span id="stock-total">0</span>
+                        <small>Units available</small>
+                    </div>
+                </div>
+
+                <div class="box">
+                    <div class="stat-icon red">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="data">
+                        <p>Low stock</p>
+                        <span id="low-stock-total">0</span>
+                        <small>Needs attention</small>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Charts -->
+
+        <section class="analytics-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Analytics</h2>
+                    <p>Visual overview of your inventory.</p>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+
+                <div class="chart-card">
+                    <h3>Inventory value by category</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="category-chart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Stock distribution</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="stock-chart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Alerts -->
+
+        <section id="alerts">
+            <div class="section-heading">
+                <div>
+                    <h2>Stock alerts</h2>
+                    <p>Products that need your attention.</p>
+                </div>
+            </div>
+
+            <div class="alerts-card" id="alerts-container"></div>
+        </section>
+
+        <!-- Product Management -->
+
+        <section id="products">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Product Management</h2>
+                    <p>Create and manage your inventory.</p>
+                </div>
+            </div>
+
+            <form id="product-form" class="product-form">
+
+                <div class="form-heading">
+                    <div>
+                        <h3 id="form-title">Add new product</h3>
+                        <p>Complete the product information.</p>
+                    </div>
+
+                    <span class="form-icon">
+                        <i class="fas fa-plus"></i>
+                    </span>
+                </div>
+
+                <div class="form-inputs">
+
+                    <div class="input-group">
+                        <label for="product-name">Product name</label>
+                        <input type="text" id="product-name"
+                            placeholder="e.g. HP"
+                            maxlength="50" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="product-price">Price ($)</label>
+                        <input type="number" id="product-price"
+                            placeholder="0.00" min="0.01"
+                            step="0.01" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="product-count">Quantity</label>
+                        <input type="number" id="product-count"
+                            placeholder="0" min="0"
+                            step="1" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="product-category">Category</label>
+                        <select id="product-category" required>
+                            <option value="">Choose category</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Accessories">Accessories</option>
+                            <option value="Furniture">Furniture</option>
+                            <option value="Clothing">Clothing</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="add-btn" id="add-btn">
+                        <i class="fas fa-plus"></i> Add product
+                    </button>
+
+                    <button type="button" class="cancel-btn"
+                        id="cancel-edit" hidden>
+                        Cancel
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- Inventory Table -->
+
+        <section id="inventory">
+
+            <div class="table-header">
+                <div>
+                    <h2>Inventory</h2>
+                    <p>Manage your products and stock levels.</p>
+                </div>
+
+                <button class="export-btn" id="export-btn">
+                    <i class="fas fa-download"></i> Export CSV
+                </button>
+            </div>
+
+            <div class="filters">
+
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="search" id="search"
+                        placeholder="Search products...">
+                </div>
+
+                <select id="category-filter">
+                    <option value="all">All categories</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Accessories">Accessories</option>
+                    <option value="Furniture">Furniture</option>
+                    <option value="Clothing">Clothing</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <select id="sort">
+                    <option value="default">Default order</option>
+                    <option value="name-asc">Name A-Z</option>
+                    <option value="price-asc">Price: Low to high</option>
+                    <option value="price-desc">Price: High to low</option>
+                    <option value="stock-asc">Lowest stock</option>
+                    <option value="stock-desc">Highest stock</option>
+                </select>
+
+            </div>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Total value</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tbody"></tbody>
+                </table>
+
+                <div class="empty-message" id="empty-message" hidden>
+                    <i class="fas fa-box-open"></i>
+                    <h3>No products found</h3>
+                    <p>Try changing your search or add a new product.</p>
+                </div>
+
+            </div>
+
+            <div class="pagination">
+                <p id="pagination-info">Showing 0 products</p>
+
+                <div>
+                    <button id="prev-page" aria-label="Previous page">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+
+                    <span id="page-number">1</span>
+
+                    <button id="next-page" aria-label="Next page">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Settings -->
+
+        <section id="settings" class="settings-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Settings</h2>
+                    <p>Manage your dashboard preferences.</p>
+                </div>
+            </div>
+
+            <div class="settings-card">
+                <div>
+                    <h3>Low stock threshold</h3>
+                    <p>Receive a warning when product stock reaches this number.</p>
+                </div>
+
+                <input type="number" id="stock-threshold"
+                    min="0" max="1000" value="5">
+            </div>
+        </section>
+
+        <footer>
+            <p>Personal Dashboard © 2026</p>
+            <p>Built with HTML, CSS & JavaScript</p>
+        </footer>
+
+    </main>
+
+    <script src="main.js"></script>
 </body>
 </html>
